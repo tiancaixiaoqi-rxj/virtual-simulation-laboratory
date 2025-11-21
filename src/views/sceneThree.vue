@@ -1,6 +1,7 @@
 <template>
         <Game3 />
   <div class="classroom-container">
+    <div class="level-timer">⏱ 已用时：{{ timeStore.formattedDuration}} 秒</div>
     <a-scene renderer="antialias: true" cursor="rayOrigin: mouse">
       <a-entity
         id="screen"
@@ -154,10 +155,13 @@
 
 <script setup>
 import Game3 from '@/components/GameDialog/Game3.vue';
-import { ref, nextTick, onMounted } from 'vue';
+import { ref, nextTick, onMounted, onUnmounted } from 'vue';
 import 'aframe';
 import { useRouter } from 'vue-router'
+import { useTimeStore } from '@/stores/time'
 
+
+const timeStore = useTimeStore()
 
 const router = useRouter()
 // PC1 状态
@@ -181,7 +185,13 @@ const showCompletionDialog = ref(false);
 const pc1HasPinged192168011 = ref(false);
 const pc2HasPinged8888 = ref(false);
 
-
+onUnmounted(() => {
+  if (timeStore.running) {
+    // 手动清 interval，不改 startTime / endTime / running
+    window.clearInterval(timeStore.timerId)
+    timeStore.timerId = null
+  }
+})
 function checkCompletion() {
    delay(2000).then(() => {
   if (pc1HasPinged192168011.value && pc2HasPinged8888.value && !showCompletionDialog.value) {
@@ -808,5 +818,16 @@ function goToNextLevel() {
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
   background: linear-gradient(135deg, #20c997, #28a745);
+}
+.level-timer {
+  position: fixed;
+  top: 20px;
+  left: 580px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  z-index: 1000;
 }
 </style>

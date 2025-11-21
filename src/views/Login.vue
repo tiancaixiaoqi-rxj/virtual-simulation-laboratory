@@ -78,16 +78,6 @@
             />
           </el-form-item>
 
-          <el-form-item label="邮箱" prop="email">
-            <el-input
-              v-model.trim="registerForm.email"
-              type="email"
-              clearable
-              placeholder="选填：用于找回密码"
-              @keyup.enter="handleRegister"
-            />
-          </el-form-item>
-
           <el-form-item label="密码" prop="password">
             <el-input
               v-model.trim="registerForm.password"
@@ -161,7 +151,6 @@ const loginForm = reactive({
 // 注册表单
 const registerForm = reactive({
   username: '',
-  email: '',
   password: '',
   confirmPassword: '',
   agree: false,
@@ -183,9 +172,6 @@ const registerRules = {
   username: [
     { required: true, message: '请输入账号', trigger: 'blur' },
     { pattern: /^\w{3,20}$/, message: '3-20 位字母/数字/下划线', trigger: 'blur' },
-  ],
-  email: [
-    { type: 'email', message: '请输入正确的邮箱地址', trigger: ['blur', 'change'] },
   ],
   password: [
     { required: true, message: '请输入密码', trigger: 'blur' },
@@ -279,8 +265,11 @@ async function handleLogin() {
     if (loginForm.remember) {
       localStorage.setItem('token', userData.token);
       localStorage.setItem('remembered_username', loginForm.username);
+      localStorage.setItem('remembered_name', userData.name || '');
     } else {
       sessionStorage.setItem('token', userData.token);
+      sessionStorage.setItem('remembered_username', loginForm.username);
+      sessionStorage.setItem('remembered_name', userData.name || '');  
       localStorage.removeItem('remembered_username');
     }
     localStorage.setItem('userInfo', JSON.stringify(userInfo));
@@ -308,13 +297,11 @@ async function handleRegister() {
     // 调用注册API
     const response = await api.register({
       username: registerForm.username,
-      email: registerForm.email || undefined,
       password: registerForm.password,
     })
     
-    if (response.code !== '200') {
-      throw new Error(response.msg || '注册失败')
-    }
+  
+    console.log('注册成功，返回数据:', response)
 
     ElMessage.success('注册成功，请登录')
     // 切回登录，顺便把用户名带过去

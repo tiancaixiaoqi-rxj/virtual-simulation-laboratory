@@ -1,6 +1,7 @@
 <template>
   <Game4/>
   <div class="image-container">
+    <div class="level-timer">⏱ 已用时：{{ timeStore.formattedDuration}} 秒</div>
     <img src="@/assets/images/background.jpg" alt="Full Screen Image" class="full-screen-image">
     <img src="@/assets/images/program.png" alt="program" class="program-image" @click="showProgramModal=!showProgramModal">
     <div class="program-text">pc1的程序</div>
@@ -86,7 +87,7 @@
 
 <script setup>
 import Game4 from '@/components/GameDialog/Game4.vue';
-import { ref, computed, nextTick } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -116,7 +117,17 @@ const showCompletionDialog = ref(false)
 
 const VALID_USERNAME = "admin"
 const VALID_PASSWORD = "123456"
+import { useTimeStore } from '@/stores/time'
 
+
+const timeStore = useTimeStore()
+onUnmounted(() => {
+  if (timeStore.running) {
+    // 手动清 interval，不改 startTime / endTime / running
+    window.clearInterval(timeStore.timerId)
+    timeStore.timerId = null
+  }
+})
 // <CHANGE> 计算当前命令提示符
 const currentPrompt = computed(() => {
   if (telnetLoginStep.value === 1) {
@@ -775,5 +786,16 @@ function goToNextLevel() {
   font-size: 14px;
   color: white;
   z-index: 10; /* 确保文字在背景图片之上 */
+}
+.level-timer {
+  position: fixed;
+  top: 20px;
+  left: 580px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  z-index: 1000;
 }
 </style>

@@ -37,6 +37,11 @@ const routes = [
             name: "sceneFive",
             component: () => import("@/views/sceneFive.vue"),
           },
+          {
+            path: "sceneSix",
+            name: "sceneSix",
+            component:() => import("@/views/sceneSix.vue"),
+          },
          ],
       },
       {

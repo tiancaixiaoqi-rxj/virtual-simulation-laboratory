@@ -1,6 +1,7 @@
 <template>
 
   <div class="scene-container">
+    <div class="level-timer">⏱ 已用时：{{ timeStore.formattedDuration}} 秒</div>
     <Game2/>
     <!-- Added click prompt overlay -->
     <div class="click-prompt" v-if="!centerDialogVisible">
@@ -615,17 +616,38 @@ a-scene {
   margin-top: 8px;
   text-align: center;
 }
+.level-timer {
+  position: fixed;
+  top: 20px;
+  left: 580px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  z-index: 1000;
+}
 </style>
 
 <script setup>
 import Game2 from '@/components/GameDialog/Game2.vue';
-import { ref, onMounted } from 'vue';
+import { ref, onMounted,onUnmounted } from 'vue';
 import 'aframe';
 import * as THREE from 'three';
 import { ElDialog, ElButton, ElSwitch, ElForm, ElFormItem, ElInput } from 'element-plus';
 import { ElMessage } from 'element-plus'
 import { useRouter } from 'vue-router'
+import { useTimeStore } from '@/stores/time'
 
+
+onUnmounted(() => {
+  if (timeStore.running) {
+    // 手动清 interval，不改 startTime / endTime / running
+    window.clearInterval(timeStore.timerId)
+    timeStore.timerId = null
+  }
+})
+const timeStore = useTimeStore()
 window.THREE = THREE;
 const router = useRouter()
 const centerDialogVisible = ref(false);

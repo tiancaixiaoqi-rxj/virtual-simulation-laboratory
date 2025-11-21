@@ -18,7 +18,7 @@
           <el-dropdown>
             <span class="el-dropdown-link">
               <img :src="getImageUrl('user')" class="user" />
-              <span class="user-name">管理者</span>
+              <span class="user-name">{{name}}</span>
             </span>
             
             <template #dropdown>
@@ -35,7 +35,7 @@
 </template>
 
 <script setup>
-
+const name=localStorage.getItem('remembered_name')
 
 const getImageUrl = (user) => {
   return new URL(`../../assets/images/${user}.png`, import.meta.url).href

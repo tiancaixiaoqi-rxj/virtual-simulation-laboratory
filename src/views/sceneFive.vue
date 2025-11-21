@@ -1,6 +1,6 @@
 <template>
   <Game5/>
-  
+  <div class="level-timer">⏱ 已用时：{{ timeStore.formattedDuration}} 秒</div>
   <!-- 桌面切换按钮 -->
   <div class="desktop-switch">
     <button 
@@ -136,9 +136,19 @@
 
 <script setup>
 import Game5 from '@/components/GameDialog/Game5.vue';
-import { ref, nextTick } from 'vue'
+import { ref, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { useTimeStore } from '@/stores/time'
 
+
+const timeStore = useTimeStore()
+onUnmounted(() => {
+  if (timeStore.running) {
+    // 手动清 interval，不改 startTime / endTime / running
+    window.clearInterval(timeStore.timerId)
+    timeStore.timerId = null
+  }
+})
 const router = useRouter()
 
 // 桌面切换状态
@@ -387,7 +397,7 @@ function closePC2Modal() {
 }
 
 function goToNextLevel() {
-  router.push("/home/sceneFour")
+  router.push("/home/sceneSix")
 }
 </script>
 
@@ -648,5 +658,16 @@ function goToNextLevel() {
   font-size: 14px;
   color: white;
   z-index: 10;
+}
+.level-timer {
+  position: fixed;
+  top: 20px;
+  left: 580px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  z-index: 1000;
 }
 </style>

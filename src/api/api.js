@@ -12,7 +12,20 @@ const api = {
     }); 
     // 注意：不要加 .then(res => res.data)，否则会丢失 code、msg 等外层字段
   },
-  // 其他 API 方法...
+  register: (user) => {
+    return request({
+      url: globalConfig.api.register, // 注册接口路径（如 /api/register）
+      method: 'post',
+      data: user
+    });
+  },
+  saveLabTime: (timeData) => {
+    return request({
+      url: globalConfig.api.saveLabTime, // 保存实验时间接口路径（如 /api/saveLabTime）
+      method: 'post',
+      data: timeData
+    });
+  }
 }
 
 export default api

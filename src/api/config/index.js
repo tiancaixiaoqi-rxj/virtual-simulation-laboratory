@@ -5,8 +5,9 @@ export default {
   prodApi: 'https://xxx.com',
 
   api: {
-    login: '/login',          // 登录
-    // getUserInfo: '/user/info',     
+    login: '/login',
+    register: '/register',          // 登录
+    saveLabTime: '/saveLabTime',     
     // getProductList: '/product/list', 
     // addOrder: '/order/add'         
   },

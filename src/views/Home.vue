@@ -40,8 +40,9 @@
 import { Edit, Postcard, Search, Document,VideoCamera } from '@element-plus/icons-vue';
 import { ElMessage } from 'element-plus';
 // import { useVisibilityStore } from '@/stores/visiblity';
-import { useRoute,useRouter } from 'vue-router';
-
+import { useRouter } from 'vue-router';
+import { useTimeStore } from '@/stores/time'
+const timeStore = useTimeStore()
 const router = useRouter();
 // const route = useRoute();
 // import { computed } from 'vue';
@@ -50,6 +51,7 @@ const router = useRouter();
 const startExperiment = () => {
   router.push('/home/sceneOne');
   ElMessage.success('实验已开始！');
+  timeStore.setStart() 
 };
 
 </script>

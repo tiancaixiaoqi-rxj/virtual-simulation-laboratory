@@ -1,5 +1,6 @@
 <template>
   <div class="classroom-container">
+    <div class="level-timer">⏱ 已用时：{{ timeStore.formattedDuration}} 秒</div>
     <Game1/>
     <a-scene renderer="antialias: true" cursor="rayOrigin: mouse">
       <a-entity
@@ -241,9 +242,19 @@
 <script setup>
 import Game1 from '@/components/GameDialog/Game1.vue';
 import 'aframe'
-import { ref, onMounted, nextTick, watch } from 'vue'
+import { ref, onMounted, nextTick, watch,onUnmounted  } from 'vue'
 import { useRouter } from 'vue-router'
 import * as THREE from 'three'
+import { useTimeStore } from '@/stores/time'
+onUnmounted(() => {
+  if (timeStore.running) {
+    // 手动清 interval，不改 startTime / endTime / running
+    window.clearInterval(timeStore.timerId)
+    timeStore.timerId = null
+  }
+})
+const timeStore = useTimeStore()
+
 window.THREE = THREE
 
 const router = useRouter()
@@ -889,5 +900,16 @@ onMounted(() => {
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
   background: linear-gradient(135deg, #20c997, #28a745);
+}
+.level-timer {
+  position: fixed;
+  top: 20px;
+  left: 580px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  z-index: 1000;
 }
 </style>

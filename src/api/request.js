@@ -20,7 +20,9 @@ service.interceptors.request.use(
     }
 
     // 自动添加 token 到请求头（如果存在）
+    
     const token = localStorage.getItem('token');
+    console.log('请求拦截器中获取的 token:', token);
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
