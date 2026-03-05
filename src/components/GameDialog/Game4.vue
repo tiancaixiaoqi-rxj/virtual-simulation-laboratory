@@ -37,7 +37,7 @@ const sampleLevel = ref({
     { id: 1, description: "在路由器或服务器上启动Telnet服务，并允许远程访问（Windows: telnet server enable）" },
     { id: 2, description: "确保Telnet端口23已开放（可使用netstat -an查看）" },
     { id: 3, description: "在PC1的命令行中执行telnet 192.168.0.100连接远程服务器" },
-    { id: 4, description: "输入用户名、密码，成功登录后执行ipconfig或show ip route查看服务器网络配置" },
+    { id: 4, description: "输入用户名admin、密码123456，成功登录后执行ipconfig或show ip route查看服务器网络配置" },
   ],
   difficulty: "beginner" as const,
   estimatedTime: "5-10分钟",
