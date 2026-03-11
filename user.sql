@@ -1,0 +1,2 @@
+INSERT INTO `user` (`id`, `username`, `password`, `name`, `avatar`, `score`, `time`, `lab_duration_ms`, `lab_completed_time`) VALUES (1, '23602122', '123456', '阮星杰', NULL, NULL, NULL, 2196450, '2025-11-21 15:50:28');
+INSERT INTO `user` (`id`, `username`, `password`, `name`, `avatar`, `score`, `time`, `lab_duration_ms`, `lab_completed_time`) VALUES (2, '23602121', 'a12345', '23602121', NULL, NULL, NULL, 0, '2025-11-19 19:56:26');
