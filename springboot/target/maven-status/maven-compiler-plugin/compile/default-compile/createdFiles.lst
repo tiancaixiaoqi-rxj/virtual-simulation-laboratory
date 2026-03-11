@@ -1,0 +1,11 @@
+com\rxj\springboot\common\Result.class
+com\rxj\springboot\mapper\UserMapper.class
+com\rxj\springboot\controller\UserController.class
+com\rxj\springboot\common\Result$ResultBuilder.class
+com\rxj\springboot\entity\User.class
+com\rxj\springboot\common\CorsConfig.class
+com\rxj\springboot\exception\GlobalException.class
+com\rxj\springboot\exception\ServiceException.class
+com\rxj\springboot\controller\WebController.class
+com\rxj\springboot\service\UserService.class
+com\rxj\springboot\SpringbootApplication.class
